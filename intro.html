@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoTo - Carregando...</title>
+    <link rel="icon" href="images/logo-goto.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1976D2;
+            --accent-color: #FFC107;
+            --light-color: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-align: center;
+            overflow: hidden;
+            opacity: 0; /* Começa invisível para a transição de entrada */
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: slideIn 1s forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .logo-img {
+            width: 120px; /* Ajuste o tamanho conforme necessário */
+            height: auto;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo-text {
+            font-size: 3rem; /* Tamanho ajustado para harmonia */
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .slogan {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+        
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: var(--light-color);
+            border-radius: 50%;
+            margin: 0 8px;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+        
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .progress-bar {
+            width: 250px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            margin-top: 3rem;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0;
+            background: var(--accent-color);
+            animation: progress 3s forwards;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        @keyframes progress {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        /* Animação para a transição de saída */
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container" role="status" aria-label="Carregando">
+        <img src="images/logo-goto.png" alt="Logo GoTo" class="logo-img">
+        <p class="slogan">Carona Segura UniSENAI PR</p>
+        
+        <div class="loading-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tempo de exibição da tela de carregamento (em milissegundos)
+        const loadingTime = 3000;
+        
+        // Redireciona para a página principal após o tempo definido
+        setTimeout(() => {
+            const body = document.body;
+            body.classList.add('fade-out'); // Adiciona a classe de transição de saída
+            
+            // Redireciona após a animação de saída
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500); // O tempo aqui deve ser igual à duração da animação `fade-out`
+        }, loadingTime);
+    </script>
+</body>
+</html>

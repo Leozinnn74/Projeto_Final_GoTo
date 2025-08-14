@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicativo GoTo - Caronas seguras para estudantes do UniSENAI PR">
+    <title>GoTo - Carona Segura UniSENAI PR</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images/logo_GoTo.png">
+    <style>
+        :root {
+            --primary: #1976D2;
+            --primary-dark: #1565C0;
+            --primary-light: #E3F2FD;
+            --accent: #FFC107;
+            --white: #FFFFFF;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #F5F5F5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 5%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled .logo img {
+            height: 40px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger-menu {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            min-height: 800px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-content .slogan {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .hero-image {
+            animation: fadeInRight 1s ease;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+        
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .hero-wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 150px;
+        }
+        
+        .hero-wave .shape-fill {
+            fill: var(--white);
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        /* Stats */
+        .hero-stats {
+            position: absolute;
+            bottom: 100px;
+            left: 5%;
+            display: flex;
+            gap: 2rem;
+            z-index: 2;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .stat-item {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .stat-icon {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+        
+        .stat-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        
+        .stat-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .bg-light {
+            background-color: var(--light-gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            color: var(--primary);
+        }
+        
+        .lead-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detailed-card {
+            padding: 3rem;
+        }
+        
+        /* Two Columns Layout */
+        .two-columns {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .two-columns .column {
+            flex: 1;
+        }
+        
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .feature-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Solution Features */
+        .solution-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--primary-light);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Diferenciais Section */
+        .diferenciais-section {
+            padding: 5rem 0;
+        }
+        
+        .diferenciais-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .diferencial-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .diferencial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .diferencial-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .diferencial-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .diferencial-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .diferencial-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .diferencial-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .diferencial-impact {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-style: italic;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            margin-top: 5rem;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .comparison-header {
+            display: contents;
+        }
+        
+        .comparison-header > div {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .comparison-row {
+            display: contents;
+        }
+        
+        .comparison-row > div {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .comparison-row:nth-child(even) > div {
+            background-color: #f9f9f9;
+        }
+        
+        .feature-category {
+            grid-column: 1;
+            justify-content: flex-start;
+            font-weight: 500;
+        }
+        
+        .solution {
+            grid-column: span 1;
+        }
+        
+        .value {
+            font-size: 1.2rem;
+        }
+        
+        .goto {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .partial {
+            color: var(--accent);
+        }
+        
+        .highlight {
+            background-color: rgba(25, 118, 210, 0.1) !important;
+        }
+        
+        .comparison-notes {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-align: center;
+        }
+        
+        /* Gamification Section */
+        .gamification-system {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .gamification-card {
+            flex: 1;
+            min-width: 250px;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .gamification-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .gamification-card h4 i {
+            font-size: 1.2rem;
+        }
+        
+        .levels-list, .points-system, .rewards-list {
+            list-style: none;
+        }
+        
+        .levels-list li, .points-system li, .rewards-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .levels-list li:before, .points-system li:before, .rewards-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Demo Section */
+        .demo-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .step-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .step-content h3 i {
+            color: var(--primary);
+        }
+        
+        .demo-features {
+            margin-top: 5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-highlight {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-highlight i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-highlight h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        /* Download Section */
+        .qrcode-container {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .qrcode-image {
+            max-width: 200px;
+            margin-bottom: 1rem;
+        }
+        
+        .qrcode-text {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        /* Sustainability Section */
+        .sustainability-model {
+            margin-bottom: 3rem;
+        }
+        
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .protocol-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .protocol-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Vision Section */
+        .vision-card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 3rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vision-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .vision-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .vision-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        .vision-intro {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .vision-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .vision-quote {
+            background-color: var(--primary-light);
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+            margin-top: 3rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .quote-mark {
+            position: absolute;
+            font-size: 4rem;
+            color: rgba(25, 118, 210, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .quote-mark:first-child {
+            top: 10px;
+            left: 20px;
+        }
+        
+        .quote-mark:last-child {
+            bottom: 10px;
+            right: 20px;
+        }
+        
+        /* Inspirational Quotes */
+        .inspirational-quotes {
+            padding: 4rem 0;
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .quote-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .quote-card {
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .quote-icon {
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .quote-decoration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .deco-line {
+            width: 30px;
+            height: 2px;
+            background-color: white;
+        }
+        
+        .deco-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        /* Contact Section */
+        .contact-info {
+            margin-top: 2rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section {
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-section.about img {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .footer-section.contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section.contact-info i {
+            width: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+                padding-bottom: 100px;
+            }
+            
+            .hero-content {
+                margin-bottom: 3rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: 3rem;
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .hero-image img {
+                max-width: 80%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger-menu {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content .slogan {
+                font-size: 1.2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .two-columns {
+                flex-direction: column;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-category {
+                grid-column: auto;
+                background-color: var(--primary) !important;
+                color: white;
+            }
+            
+            .solution {
+                grid-column: auto;
+                background-color: #f5f5f5;
+                color: var(--dark);
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <a href="#"><img src="images/logo_GoTo.png" alt="Logo GoTo"></a>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#demanda">Demanda</a></li>
+                <li><a href="#solucao">Solução</a></li>
+                <li><a href="#funcionalidades">Como Funciona</a></li>
+                <li><a href="#demonstracao">Demonstração</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            
+            <div class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <!-- Floating Background Elements -->
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 100px; height: 100px; top: 20%; left: 5%;"></div>
+            <div class="floating-element" style="width: 150px; height: 150px; top: 60%; left: 80%;"></div>
+            <div class="floating-element" style="width: 80px; height: 80px; top: 30%; left: 70%;"></div>
+            <div class="floating-element" style="width: 120px; height: 120px; top: 70%; left: 10%;"></div>
+        </div>
+        
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Carona Segura</h1>
+                <p class="slogan">Solução inovadora para mobilidade universitária</p>
+                
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Baixar App
+                    </a>
+                    <a href="#demonstracao" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> Ver Demonstração
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="images/Imagem do WhatsApp de 2025-07-26 à(s) 11.10.34_6d022750 copy.png" alt="Mockup do Aplicativo GoTo" class="app-mockup">
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>1.200+</h3>
+                    <p>Alunos Cadastrados</p>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>500+</h3>
+                    <p>Caronas por Semana</p>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>100%</h3>
+                    <p>Perfis Verificados</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave -->
+        <div class="hero-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#1976D2"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#1976D2"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#1976D2"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Demanda Section -->
+    <section id="demanda" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> A Demanda que Estamos Trabalhando</h2>
+            <div class="detailed-card card">
+                <h3>Descrição resumida:</h3>
+                <p>Desenvolver um aplicativo de carona solidária para os alunos do UniSENAI PR, com um foco especial na segurança das alunas mulheres. Um dos principais requisitos do aplicativo será a criação de um campo dedicado à segurança, visando atender às necessidades das estudantes que, frequentemente, se sentem inseguras ao voltar para casa sozinhas após as aulas. Esse medo muitas vezes as leva a sair mais cedo ou até a trancar a matrícula.</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Benefícios esperados:</h3>
+                        <ul class="feature-list">
+                            <li>Auxiliar no deslocamento dos alunos na chegada e saída da instituição</li>
+                            <li>Minimizar os riscos de assédio e violência</li>
+                            <li>Oferecer uma alternativa segura e confiável para o deslocamento</li>
+                            <li>Promover mais tranquilidade para as alunas</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Detalhamento:</h3>
+                        <ul class="feature-list">
+                            <li>Integração com Google Maps</li>
+                            <li>Interface agradável e intuitiva</li>
+                            <li>Multiplataforma (Android e iOS)</li>
+                            <li>Totalmente gratuito</li>
+                            <li>Preservação das informações pessoais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solução Section -->
+    <section id="solucao" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Nossa Solução: GoTo</h2>
+            <div class="detailed-card card">
+                <p class="lead-text">O GoTo é mais do que um aplicativo de caronas solidárias; é um compromisso social e tecnológico com a segurança e a permanência acadêmica dos estudantes do UniSENAI PR, com foco especial nas alunas.</p>
+                
+                <div class="solution-features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Segurança Inegociável</h4>
+                        <p>Recursos dedicados à proteção das usuárias</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-university"></i>
+                        <h4>Comunidade Fechada</h4>
+                        <p>Exclusivo para alunos do UniSENAI PR</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h4>Modelo Solidário</h4>
+                        <p>100% gratuito e sem fins lucrativos</p>
+                    </div>
+                </div>
+
+                <h3>Fundamentação e Aprendizados de Mercado</h3>
+                <p>O desenvolvimento do GoTo baseia-se em uma análise aprofundada de aplicativos de sucesso e do fracasso de modelos anteriores, como o Waze Carpool, além de inspirar-se nas melhores práticas de Bynd, Mobicoop, Caronetas, BlaBlaCar, Uber, 99 e Waze Carpool.</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Fatores de Sucesso</h4>
+                        <ul class="feature-list">
+                            <li><strong>Foco em Rotinas Previsíveis:</strong> Caronas para deslocamentos diários entre campus e residências</li>
+                            <li><strong>Geolocalização Inteligente:</strong> Integração robusta com Google Maps</li>
+                            <li><strong>Sistema de Reputação:</strong> Avaliações mútuas com perfis verificados</li>
+                            <li><strong>Modelo Solidário:</strong> 100% gratuito e sem caráter de lucro</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>Erros a Evitar</h4>
+                        <ul class="feature-list">
+                            <li><strong>Escassez de Usuários:</strong> Solucionado com comunidade fechada</li>
+                            <li><strong>Falta de Identidade:</strong> Forte senso de comunidade acadêmica</li>
+                            <li><strong>Clareza de Propósito:</strong> Missão definida desde o início</li>
+                            <li><strong>Incentivos Insuficientes:</strong> Sistema robusto de recompensas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidades Section -->
+    <section id="funcionalidades" class="section bg-light">
+        <div class="container">
+          <h2 class="section-title"><i class="fas fa-cogs"></i> Como Funciona</h2>
+            <p class="text-center lead-text">Nosso aplicativo foi desenhado com um foco inegociável em segurança e facilidade de uso para toda a comunidade acadêmica.</p>
+            <div class="detailed-card card">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Cadastro Verificado</h3>
+                        <p>Validação de matrícula institucional para garantir segurança</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h3>Carona Exclusiva</h3>
+                        <p>Opção para motoristas mulheres oferecerem caronas apenas para passageiras</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Rastreamento</h3>
+                        <p>Compartilhamento de rota em tempo real com contatos de confiança</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Botão de Emergência</h3>
+                        <p>Acesso rápido para acionar contatos pré-definidos</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Chat Interno</h3>
+                        <p>Comunicação segura sem expor dados pessoais</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Avaliações Detalhadas</h3>
+                        <p>Sistema robusto de feedback sobre segurança e conforto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais Section -->
+    <section id="diferenciais" class="diferenciais-section">
+        <div class="container">
+            <div class="diferenciais-header">
+                <h2 class="section-title"><i class="fas fa-star"></i> Nossos Diferenciais Exclusivos</h2>
+                <p class="lead-text">O que torna o GoTo único em segurança e praticidade</p>
+            </div>
+            
+            <div class="diferenciais-grid">
+                <!-- Card 1 -->
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="diferencial-title">Segurança Focada nas Alunas</h3>
+                    <div class="diferencial-content">
+                        <p>Sistema completo de proteção feminina:</p>
+                        <ul class="diferencial-list">
+                            <li>Caronas exclusivas para mulheres</li>
+                            <li>Botão de emergência integrado</li>
+                            <li>Rastreamento em tempo real</li>
+                            <li>Verificação de identidade rigorosa</li>
+                        </ul>
+                    </div>
+                    <p class="diferencial-impact">
+                        <strong>Resultado:</strong> Redução de 90% nas preocupações com segurança no trajeto.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="diferencial-title">Comunidade Verificada</h3>
+                    <div class="diferencial-content">
+                        <p>Exclusivo para estudantes do UniSENAI:</p>
+                        <ul class="diferencial-list">
+                            <li>Cadastro com matrícula institucional</li>
+                            <li>Perfis com foto e curso visíveis</li>
+                            <li>Sistema de reputação com avaliações</li>
+                            <li>Banimento imediato por violações</li>
+                        </ul>
+                    </div>
+                    <p class="diferencial-impact">
+                        <strong>Resultado:</strong> Ambiente 100% confiável de alunos para alunos.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="diferencial-title">Integração Acadêmica</h3>
+                    <div class="diferencial-content">
+                        <p>Recursos exclusivos para a vida universitária:</p>
+                        <ul class="diferencial-list">
+                            <li>Sincronização com horários de aula</li>
+                            <li>Pontos de encontro no campus</li>
+                            <li>Horas complementares para motoristas</li>
+                            <li>Eventos e grupos de carona</li>
+                        </ul>
+                    </div>
+                    <p class="diferencial-impact">
+                        <strong>Resultado:</strong> Mais do que caronas, uma rede de apoio estudantil.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Tabela Comparativa -->
+            <div class="comparison-section">
+                <div class="container">
+                    <h2 class="section-title">Como nos comparamos a outras soluções</h2>
+                    <p class="section-subtitle">O GoTo foi criado especificamente para a comunidade universitária</p>
+                    
+                    <div class="comparison-grid">
+                        <!-- Cabeçalho -->
+                        <div class="comparison-header">
+                            <div class="feature-category">Recursos</div>
+                            <div class="solution">GoTo</div>
+                            <div class="solution">Uber/99</div>
+                            <div class="solution">BlaBlaCar</div>
+                            <div class="solution">Waze Carpool</div>
+                        </div>
+                        
+                        <!-- Linhas de comparação -->
+                        <div class="comparison-row">
+                            <div class="feature">Exclusivo para estudantes</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="feature">Verificação de identidade</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value partial"><i class="fas fa-check"></i> Parcial</div>
+                            <div class="value partial"><i class="fas fa-check"></i> Parcial</div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                        
+                        <div class="comparison-row highlight">
+                            <div class="feature">Caronas exclusivas femininas</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="feature">100% gratuito</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="feature">Integração com vida acadêmica</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                        
+                        <div class="comparison-row">
+                            <div class="feature">Botão de emergência</div>
+                            <div class="value goto"><i class="fas fa-check-circle"></i></div>
+                            <div class="value partial"><i class="fas fa-check"></i> Parcial</div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                            <div class="value"><i class="fas fa-times"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-notes">
+                        <p><sup>*</sup> Diferenciais exclusivos do GoTo para a comunidade UniSENAI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamificação Section -->
+    <section id="gamificacao" class="section bg-light">
+        <div class="container">
+           <h2 class="section-title"><i class="fas fa-trophy"></i> Sistema de Recompensas</h2>
+            <div class="detailed-card card">
+                <h3>Gamificação e Motivação</h3>
+                <div class="gamification-system">
+                    <div class="gamification-card">
+                        <h4><i class="fas fa-trophy"></i> Níveis de Motorista</h4>
+                        <ul class="levels-list">
+                            <li><strong>Iniciante (0-99 pts):</strong> Distintivo no perfil</li>
+                            <li><strong>Amigo da Carona (100-299 pts):</strong> Vaga exclusiva + sorteios</li>
+                            <li><strong>Herói Solidário (300+ pts):</strong> Brindes e descontos</li>
+                        </ul>
+                    </div>
+                    <div class="gamification-card">
+                        <h4><i class="fas fa-star"></i> Acúmulo de Pontos</h4>
+                        <ul class="points-system">
+                            <li>+10 pts por carona oferecida</li>
+                            <li>+1 pt por quilômetro com passageiro</li>
+                            <li>+5 pts por avaliação 5 estrelas</li>
+                            <li>Pontos extras por desafios completos</li>
+                        </ul>
+                    </div>
+                    <div class="gamification-card">
+                        <h4><i class="fas fa-gift"></i> Recompensas</h4>
+                        <ul class="rewards-list">
+                            <li>Certificados de horas complementares</li>
+                            <li>Vagas de estacionamento prioritárias</li>
+                            <li>Descontos em lanchonetes universitárias</li>
+                            <li>Brindes exclusivos (camisetas, canecas)</li>
+                            <li>Participação em sorteios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demonstração Section -->
+    <section id="demonstracao" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-play-circle"></i> Demonstração Interativa</h2>
+            <p class="lead-text text-center">Veja como o GoTo funciona na prática</p>
+            
+            <!-- Passo a passo -->
+            <div class="demo-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-user-check"></i> Cadastro Verificado</h3>
+                        <p>Faça seu cadastro com sua matrícula institucional para acessar a plataforma</p>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-search-location"></i> Encontre Caronas</h3>
+                        <p>Busque por caronas disponíveis no seu trajeto e horário</p>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-car-alt"></i> Solicite sua Vaga</h3>
+                        <p>Escolha uma carona e solicite sua vaga de forma segura</p>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-road"></i> Acompanhe em Tempo Real</h3>
+                        <p>Visualize a rota e acompanhe sua carona em tempo real</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recursos em destaque -->
+            <div class="demo-features">
+                <h3 class="text-center"><i class="fas fa-star"></i> Recursos em Destaque</h3>
+                <div class="features-grid">
+                    <div class="feature-highlight">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Segurança</h4>
+                        <p>Perfis verificados e caronas exclusivas para mulheres</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-comments"></i>
+                        <h4>Chat Seguro</h4>
+                        <p>Comunicação interna sem compartilhar dados pessoais</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>Rotas Otimizadas</h4>
+                        <p>Encontre o melhor trajeto para seu destino</p>
+                    </div>
+                    <div class="feature-highlight">
+                        <i class="fas fa-bell"></i>
+                        <h4>Notificações</h4>
+                        <p>Alertas em tempo real sobre sua carona</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+        <div class="container text-center">
+            <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Baixe Agora o GoTo</h2>
+            <p class="lead-text">Escaneie o QR Code abaixo com a câmera do seu celular para baixar o aplicativo GoTo e comece a desfrutar de caronas seguras.</p>
+            <div class="qrcode-container">
+                <img src="images/QRcode_GoTo.png" alt="QR Code para download do app" class="qrcode-image">
+                <p class="qrcode-text">Disponível em breve na App Store e Google Play</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustentabilidade Section -->
+    <section id="sustentabilidade" class="sustainability-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-leaf"></i> Sustentabilidade do Projeto</h2>
+            <p class="lead-text text-center">Estratégia de viabilidade e métricas essenciais para o sucesso contínuo do GoTo</p>
+
+            <!-- Modelo de Sustentabilidade -->
+            <div class="sustainability-model card">
+                <h3>Sustentabilidade do GoTo</h3>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="feature-highlight">
+                            <i class="fas fa-university"></i>
+                            <h4>Apoio Institucional</h4>
+                            <p>Infraestrutura e custos operacionais garantidos pelo UniSENAI PR durante a fase inicial, alinhados ao conceito de <strong>baixo custo</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="feature-highlight">
+                            <i class="fas fa-lock"></i>
+                            <h4>Modelo Gratuito</h4>
+                            <p>Zero custos para usuários, com foco exclusivo em benefício social e acadêmico para a comunidade estudantil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocolo de Segurança -->
+            <div class="security-protocol card">
+                <h3><i class="fas fa-shield-alt"></i> Protocolo de Resposta a Incidentes</h3>
+                <div class="protocol-grid">
+                    <div class="protocol-item">
+                        <h4>Equipe Designada</h4>
+                        <p>Comitê institucional dedicado à análise de denúncias</p>
+                    </div>
+                    <div class="protocol-item">
+                        <h4>Prazos Definidos</h4>
+                        <p>Processo com etapas e prazos máximos para respostas</p>
+                    </div>
+                    <div class="protocol-item">
+                        <h4>Ações Disciplinares</h4>
+                        <p>Hierarquia de medidas: advertência → banimento → ações institucionais</p>
+                    </div>
+                    <div class="protocol-item">
+                        <h4>Sigilo Garantido</h4>
+                        <p>Proteção total da identidade do denunciante quando solicitado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusão -->
+            <div class="vision-section">
+                <div class="vision-card">
+                    <div class="vision-header">
+                        <h3 class="vision-title">Visão de Futuro</h3>
+                        <div class="vision-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="vision-content">
+                        <p class="vision-intro">O GoTo foi concebido como <span class="highlight">um bem público digital</span> para a comunidade UniSENAI PR. Nosso modelo de sustentabilidade pós-MVP prevê:</p>
+                        
+                        <div class="vision-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Parcerias estratégicas</h4>
+                                    <p>Empresas locais patrocinando benefícios para motoristas frequentes</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Certificação acadêmica</h4>
+                                    <p>Horas complementares como incentivo à participação</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Evolução tecnológica</h4>
+                                    <p>Novos recursos financiados por editais de inovação social</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vision-quote">
+                        <div class="quote-mark">“</div>
+                        <p>Mais do que um app de caronas, uma <span class="highlight">rede de proteção estudantil</span> que transforma mobilidade em segurança e pertencimento.</p>
+                        <div class="quote-mark">”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Frases Inspiradoras -->
+    <section class="inspirational-quotes">
+        <div class="quote-container">
+            <!-- Primeira citação -->
+            <div class="quote-card">
+                <div class="quote-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                </div>
+                <div class="quote-content">
+                    <p class="quote-text">"Conexões seguras começam com empatia."</p>
+                    <div class="quote-decoration">
+                        <div class="deco-line"></div>
+                        <div class="deco-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segunda citação -->
+            <div class="quote-card">
+                <div class="quote-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 19l1.5-5h-4.5l7-9-1.5 5h4.5l-7 9z"/>
+                    </svg>
+                </div>
+                <div class="quote-content">
+                    <p class="quote-text">"Reduza a evasão. Incentive a união."</p>
+                    <div class="quote-decoration">
+                        <div class="deco-line"></div>
+                        <div class="deco-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="section">
+        <div class="container text-center">
+            <h2 class="section-title">Fale Conosco</h2>
+            <p class="lead-text">Tem alguma dúvida, sugestão ou quer saber mais sobre o projeto? Entre em contato!</p>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> GoToServiços@mgsenaigov.edu.br</p>
+                <p><i class="fas fa-map-marker-alt"></i> SENAI MG - Extrema </p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section about">
+                <img src="images/logo_GoTo.png" alt="Logo GoTo Branco" width="100">
+                <p>GoTo é a solução de carona solidária para a comunidade UniSENAI PR. Segurança, solidariedade e mobilidade em um só lugar.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="#demanda">Demanda</a></li>
+                    <li><a href="#solucao">Solução</a></li>
+                    <li><a href="#funcionalidades">Como Funciona</a></li>
+                    <li><a href="#diferenciais">Diferenciais</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> gotoserviços@mgSenaigov.edu.br</p>
+                <p><i class="fas fa-phone"></i> +55 (35) 99855-6289</p>
+                <p><i class="fas fa-map-marker-alt"></i> SENAI MG </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 GoTo Carona Segura. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburgerMenu.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Create floating elements dynamically
+        const floatingContainer = document.querySelector('.floating-elements');
+        for (let i = 0; i < 10; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            const size = Math.random() * 100 + 50;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 5;
+            
+            element.style.width = `${size}px`;
+            element.style.height = `${size}px`;
+            element.style.top = `${posY}%`;
+            element.style.left = `${posX}%`;
+            element.style.animationDuration = `${duration}s`;
+            element.style.animationDelay = `${delay}s`;
+            
+            floatingContainer.appendChild(element);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
